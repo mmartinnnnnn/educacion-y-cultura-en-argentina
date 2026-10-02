@@ -23,7 +23,7 @@ El análisis procesa e integra tres fuentes de datos abiertos oficiales:
 - [Padrón Oficial de Establecimientos Educativos 2022](https://www.argentina.gob.ar/educacion/evaluacion-e-informacion-educativa/padron-oficial-de-establecimientos-educativos)
 - [Padrón de Bibliotecas Populares](https://datos.gob.ar/dataset/cultura-mapa-cultural-espacios-culturales)
 - [Censo 2022 - Población por Departamento (INDEC)](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165)
-- 
+
 ## Tecnologías Utilizadas
 
 - **Lenguaje:** Python
