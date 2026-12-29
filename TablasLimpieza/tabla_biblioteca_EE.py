@@ -1,10 +1,12 @@
+from pathlib import Path
+DATOS = Path(__file__).resolve().parents[1] / "TablasOriginales"
 import pandas as pd
 
-bibliotecas ='bibliotecas-populares.csv'
+bibliotecas = DATOS / 'bibliotecas-populares.csv'
 df = pd.read_csv(bibliotecas)
 
 establecimientos = '2022_padron_oficial_establecimientos_educativos.xlsx'
-df_establecimientos = pd.read_excel("2022_padron_oficial_establecimientos_educativos.xlsx",skiprows=6)
+df_establecimientos = pd.read_excel(DATOS / "2022_padron_oficial_establecimientos_educativos.xlsx",skiprows=6)
 
 #%% 
 

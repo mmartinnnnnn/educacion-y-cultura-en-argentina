@@ -2,6 +2,31 @@
 
 Trabajo Práctico 01 de la materia **Laboratorio de Datos** (FCEN, UBA)
 
+**Trabajo en equipo (4 integrantes).**
+
+**Conclusión principal:** por provincia, donde hay más establecimientos educativos suele haber más bibliotecas populares, pero esa relación no se sostiene al comparar departamentos. [Informe completo](InformeFinal.pdf).
+
+![Bibliotecas populares por provincia](Resultados/visualizacion-1-barras.png)
+
+![Población en edad escolar y establecimientos por nivel](Resultados/visualizacion-2.png)
+
+![Establecimientos y bibliotecas cada 1000 habitantes por departamento](Resultados/scatter-visualizacion-4.png)
+
+## Cómo ejecutarlo
+
+```bash
+pip install -r requirements.txt
+python TablasLimpieza/tablas-corregidas.py      # limpieza y modelo relacional
+python Visualizaciones/visualizacion_2.py       # población vs. establecimientos
+python Visualizaciones/visualizacion-3-boxplot.py
+```
+
+## Conclusiones
+
+- La cantidad de establecimientos crece con la población en edad escolar de cada departamento.
+- Hay departamentos con amplia cobertura educativa y ninguna biblioteca popular.
+- La coincidencia provincial parece responder más a población y desarrollo urbano que a un vínculo directo.
+
 ## Descripción General
 
 Este proyecto analiza la relación entre la oferta de Establecimientos Educativos (EE) y la presencia de Bibliotecas Populares (BP) a nivel departamental en Argentina, evaluando cómo se ajusta dicha infraestructura a la densidad poblacional por rangos etarios.
@@ -28,6 +53,6 @@ El análisis procesa e integra tres fuentes de datos abiertos oficiales:
 
 - **Lenguaje:** Python
 - **Análisis y Manipulación:** Pandas
-- **Base de Datos y Consultas:** SQL (SQLite3 / duckdb)
+- **Base de Datos y Consultas:** SQL (DuckDB)
 - **Visualización:** Matplotlib, Seaborn
-- **Entorno de Desarrollo:** Jupyter Notebook / Spyder
+- **Entorno de Desarrollo:** Spyder

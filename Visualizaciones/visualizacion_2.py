@@ -1,7 +1,12 @@
+from pathlib import Path
 import pandas as pd
 import duckdb as dd
 import math
 import matplotlib.pyplot as plt
+
+#%% datos
+RAIZ = Path(__file__).resolve().parents[1]
+df_analisis_1 = pd.read_csv(RAIZ / "Resultados" / "analisis-1.csv")
 
 #%%
 
@@ -76,3 +81,5 @@ plt.xlabel('Cantidad de Jovenes', fontsize=17)
 plt.ylabel('Cantidad de Secundarios', fontsize=17)
 plt.grid(True, linestyle='--', alpha=0.5)
 plt.tight_layout()
+
+plt.show()

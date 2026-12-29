@@ -1,5 +1,7 @@
 #%% imports
 
+from pathlib import Path
+DATOS = Path(__file__).resolve().parents[1] / "TablasOriginales"
 import pandas as pd
 import duckdb as dd
 
@@ -16,10 +18,10 @@ def extraerIdDepto(stringArea):
     
 #%% lecturas archivos originales
 
-bibliotecasOriginal = pd.read_csv("bibliotecas-populares.csv")
+bibliotecasOriginal = pd.read_csv(DATOS / "bibliotecas-populares.csv")
 
-establecimientosOriginal = pd.read_excel("2022_padron_oficial_establecimientos_educativos.xlsx",skiprows=6)
-pobOriginal = pd.read_excel("padron_poblacion.xlsX",skiprows=13,header=None,usecols="B:C",names=["edad","poblacion"]).dropna(how="all")
+establecimientosOriginal = pd.read_excel(DATOS / "2022_padron_oficial_establecimientos_educativos.xlsx",skiprows=6)
+pobOriginal = pd.read_excel(DATOS / "padron_poblacion.xlsX",skiprows=13,header=None,usecols="B:C",names=["edad","poblacion"]).dropna(how="all")
 
 #%% mediciones calidad de datos
 
