@@ -1,6 +1,8 @@
+from pathlib import Path
+DATOS = Path(__file__).resolve().parents[1] / "TablasOriginales"
 import pandas as pd
 
-bibliotecas = 'bibliotecas-populares.csv'
+bibliotecas = DATOS / 'bibliotecas-populares.csv'
 df = pd.read_csv(bibliotecas)
 
 tabla_provincia = (

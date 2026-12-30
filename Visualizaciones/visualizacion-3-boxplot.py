@@ -16,6 +16,9 @@ Created on Sat May 17 20:00:22 2025
 
 #%% imports
 
+from pathlib import Path
+DATOS = Path(__file__).resolve().parents[1] / "TablasOriginales"
+RESULTADOS = Path(__file__).resolve().parents[1] / "Resultados"
 import pandas as pd
 import duckdb as dd
 import math
@@ -47,17 +50,17 @@ def invertir(booleano):
     return not booleano
 
 def esJardin(valoresJardin):
-    return valoresJardin[0] or valoresJardin[1]
+    return valoresJardin.iloc[0] or valoresJardin.iloc[1]
     
 def titular(nombre):
     return nombre.title()
 
 #%% lecturas archivos originales
 
-bibliotecasOriginal = pd.read_csv("bibliotecas-populares.csv")
+bibliotecasOriginal = pd.read_csv(DATOS / "bibliotecas-populares.csv")
 
-establecimientosOriginal = pd.read_excel("2022_padron_oficial_establecimientos_educativos.xlsx",skiprows=6)
-pobOriginal = pd.read_excel("padron_poblacion.xlsX",skiprows=13,header=None,usecols="B:C",names=["edad","poblacion"]).dropna(how="all")
+establecimientosOriginal = pd.read_excel(DATOS / "2022_padron_oficial_establecimientos_educativos.xlsx",skiprows=6)
+pobOriginal = pd.read_excel(DATOS / "padron_poblacion.xlsX",skiprows=13,header=None,usecols="B:C",names=["edad","poblacion"]).dropna(how="all")
 
 #%% mediciones calidad de datos
 
@@ -213,7 +216,7 @@ ax.set_ylabel("Total de EE en departamento")
 ax.set_xlabel("Provincia")
 plt.xticks(rotation=45,ha="right")
 plt.tight_layout()
-plt.savefig('boxplot_ee_x_provincia.png')
+plt.savefig(RESULTADOS / 'visualizacion-3-boxplot.png')
 
-fueraDelBoxplot.to_csv("DeptosFueraDelBoxplot.csv",index=False)
-medianas.to_csv("MedianasEEPorProvincia.csv",index =False)
+fueraDelBoxplot.to_csv(RESULTADOS / "DeptosFueraDelBoxplot.csv",index=False)
+medianas.to_csv(RESULTADOS / "MedianasEEPorProvincia.csv",index =False)
